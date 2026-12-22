@@ -26,8 +26,11 @@ body{background:#302e28}
 #menu .front{transform:rotateY(0)}
 #menu .back{transform:rotateY(180deg)}
 #menu .cover{background:#a63828;color:#f3e7d2;display:grid;place-items:center;text-align:center;padding:18px}
+#menu .cover-front{position:absolute;top:0;left:33.3333%;width:33.3333%;height:100%;z-index:4;transform-origin:left center;backface-visibility:hidden;border:2px solid #aa9471;box-shadow:inset 0 0 36px #806b4b30;transition:transform 1.5s cubic-bezier(.2,.76,.15,1)}
+#menu .book.opening .cover-front{transform:rotateY(-180deg)}
 #menu .coverinner{border:2px solid #e8cda477;padding:36px 16px;position:relative;z-index:1}
 #menu .sun{font-size:60px;margin-bottom:24px}
+#menu .sun svg,#menu .star svg{display:block;width:1em;height:1em;fill:currentColor}
 #menu .covername{font-size:clamp(46px,14vw,74px);font-weight:bold;line-height:.9;letter-spacing:-2px}
 #menu .covertext{font:14px/2 Arial,sans-serif;letter-spacing:4px;margin-top:30px}
 #menu .paper{height:100%;position:relative;z-index:1;padding:32px 26px;display:flex;flex-direction:column}
@@ -67,7 +70,7 @@ body{background:#302e28}
 @media(max-height:650px){#menu .camera{transform:scale(.36)}#menu .camera.zoom{transform:scale(.95)}#menu .shadow{bottom:13%}}
 @media(min-width:650px){#menu .camera.zoom{transform:scale(2.1)}#menu .paper{padding:40px 36px}#menu .item{margin-bottom:32px}#menu .desc{font-size:18px}#menu .feature{padding:40px 32px}}
 @media(max-width:649px){#menu .paper{padding:24px}#menu .heading{margin:10px 0 12px}#menu .rule{margin:6px 0 12px}#menu .item{margin-bottom:6px}#menu .desc{line-height:1.45;margin-top:5px}#menu .feature{padding:24px 20px}#menu .feature .star{margin:8px 0}#menu .feature h2{margin:6px 0 12px}#menu .sandwich{height:144px;margin:12px 0}#menu .location{gap:5px;font-size:12px}#menu .location svg{width:52px;height:72px}}
-@media(prefers-reduced-motion:reduce){#menu .camera,#menu .panel,#menu .gesture{transition-duration:.01ms}}
+@media(prefers-reduced-motion:reduce){#menu .camera,#menu .panel,#menu .cover-front,#menu .gesture{transition-duration:.01ms}}
 </style>
 </head>
 <body>
@@ -81,11 +84,11 @@ body{background:#302e28}
 <div class="kicker">Starters</div><div class="heading">Antipasti</div><div class="rule"></div>
 <div id="starters"></div>
 </div></div>
-<div class="face back cover"><div class="coverinner"><div class="sun">✳</div><div class="covername">YALLA<br>MANGIA</div><div class="covertext">SYRIAN DELICACIES<br>WITH AN ITALIAN TWIST</div></div></div>
+<div class="face back cover"><div class="coverinner"><div class="sun"><svg viewBox="0 0 100 100" focusable="false"><path d="M50 2 58 37 84 15 68 43 99 50 68 57 84 85 58 63 50 98 42 63 16 85 32 57 1 50 32 43 16 15 42 37Z"/></svg></div><div class="covername">YALLA<br>MANGIA</div><div class="covertext">SYRIAN DELICACIES<br>WITH AN ITALIAN TWIST</div></div></div>
 </section>
 <section class="panel middle">
 <div class="face front"><div class="feature">
-<div class="kicker">Il nostro preferito</div><div class="star">✳</div><h2>Syrian delicacies</h2>
+<div class="kicker">Il nostro preferito</div><div class="star"><svg viewBox="0 0 100 100" focusable="false"><path d="M50 2 58 37 84 15 68 43 99 50 68 57 84 85 58 63 50 98 42 63 16 85 32 57 1 50 32 43 16 15 42 37Z"/></svg></div><h2>Syrian delicacies</h2>
 <div class="description">with an Italian twist.</div>
 <div class="sandwich"><svg viewBox="0 0 220 100" role="img" aria-label="Italian sandwich illustration">
 <ellipse cx="112" cy="83" rx="91" ry="9" fill="#76634a" opacity=".19"/>
@@ -115,8 +118,9 @@ body{background:#302e28}
 <div class="rule"></div><div class="kicker">Extras</div>
 <div id="extras"></div>
 </div></div>
-<div class="face back cover"><div class="coverinner"><div class="sun">✳</div><div class="covername">YALLA<br>MANGIA</div></div></div>
+<div class="face back cover"><div class="coverinner"><div class="sun"><svg viewBox="0 0 100 100" focusable="false"><path d="M50 2 58 37 84 15 68 43 99 50 68 57 84 85 58 63 50 98 42 63 16 85 32 57 1 50 32 43 16 15 42 37Z"/></svg></div><div class="covername">YALLA<br>MANGIA</div></div></div>
 </section>
+<div class="cover-front cover" id="coverFront"><div class="coverinner"><div class="sun"><svg viewBox="0 0 100 100" focusable="false"><path d="M50 2 58 37 84 15 68 43 99 50 68 57 84 85 58 63 50 98 42 63 16 85 32 57 1 50 32 43 16 15 42 37Z"/></svg></div><div class="covername">YALLA<br>MANGIA</div><div class="covertext">SYRIAN DELICACIES<br>WITH AN ITALIAN TWIST</div></div></div>
 <div class="fold one"></div><div class="fold two"></div>
 </div></div></div>
 <div class="gesture" id="gesture">SWIPE TO EXPLORE</div>
@@ -131,6 +135,8 @@ body{background:#302e28}
 <script>
 (() => {
 const camera=document.getElementById('camera');
+const book=document.querySelector('.book');
+const coverFront=document.getElementById('coverFront');
 const left=document.getElementById('left');
 const right=document.getElementById('right');
 const tap=document.getElementById('taparea');
@@ -178,6 +184,8 @@ function navigate(direction){
 function openMenu(){
  if(state!=='closed')return;
  state='opening';
+ book.classList.add('opening');
+ coverFront.setAttribute('aria-hidden','true');
  updateControls();
  left.classList.add('open');
  if(reducedMotion){
