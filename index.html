@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#302e28">
-<meta name="description" content="Explore the Yalla Mangia sandwich menu as a tactile, unfolding tri-fold card.">
+<meta name="description" content="Yalla Mangia sandwich menu.">
 <title>Yalla Mangia — Menu</title>
 <style>
 *{box-sizing:border-box}
@@ -30,14 +30,14 @@ body{background:#302e28}
 #menu .sun{font-size:60px;margin-bottom:24px}
 #menu .covername{font-size:clamp(46px,14vw,74px);font-weight:bold;line-height:.9;letter-spacing:-2px}
 #menu .covertext{font:14px/2 Arial,sans-serif;letter-spacing:4px;margin-top:30px}
-#menu .paper{height:100%;position:relative;z-index:1;padding:24px 18px;display:flex;flex-direction:column}
+#menu .paper{height:100%;position:relative;z-index:1;padding:32px 26px;display:flex;flex-direction:column}
 #menu .kicker{font:14px Arial,sans-serif;letter-spacing:3px;text-align:center;color:#a63828;text-transform:uppercase}
 #menu .heading{font-size:clamp(28px,8.4vw,48px);text-align:center;line-height:1;margin:20px 0}
 #menu .rule{height:2px;background:#a99b8066;margin:10px 0 20px}
 #menu .item{margin-bottom:26px}
-#menu .name{font:bold clamp(18px,4.8vw,28px) Georgia,serif;line-height:1.2}
+#menu .name{font:bold clamp(17px,4.5vw,26px) Georgia,serif;line-height:1.22}
 #menu .price{float:right;color:#a63828;font-style:italic}
-#menu .desc{font:clamp(12px,3.6vw,20px)/1.4 Arial,sans-serif;color:#776e5e;margin-top:6px}
+#menu .desc{font:clamp(11px,3.2vw,18px)/1.5 Arial,sans-serif;color:#776e5e;margin-top:8px}
 #menu .note{font:14px Arial,sans-serif;color:#887e6b;text-align:center;margin-top:auto;letter-spacing:1px}
 #menu .feature{height:100%;position:relative;z-index:1;padding:26px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
 #menu .star{font-size:48px;color:#a63828;margin:20px 0}
@@ -46,6 +46,11 @@ body{background:#302e28}
 #menu .sandwich{width:100%;height:200px;margin:24px 0}
 #menu .sandwich svg{width:100%;height:100%}
 #menu .featureprice{font-size:40px;font-style:italic;color:#a63828}
+#menu .spicy{display:inline-block;margin-left:8px;font:18px Arial,sans-serif;vertical-align:baseline}
+#menu .location{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:8px;color:#20352b;font:14px Arial,sans-serif;letter-spacing:1px;text-align:center}
+#menu .location svg{width:62px;height:86px;display:block}
+#menu .location .mapfill{fill:#68734b;stroke:#20352b;stroke-width:2;stroke-linejoin:round}
+#menu .location .heart{fill:#c94b35;stroke:#f6f0e5;stroke-width:1.5}
 #menu .fold{position:absolute;top:0;bottom:0;width:16px;z-index:5;pointer-events:none}
 #menu .fold.one{left:33%;background:linear-gradient(90deg,#36271930,#fff9 42%,#5a493033 65%,transparent)}
 #menu .fold.two{left:66%;background:linear-gradient(90deg,transparent,#5a493033 35%,#fff9 65%,#36271930)}
@@ -60,8 +65,8 @@ body{background:#302e28}
 #menu .controls .status{color:#f3e7d2;min-width:76px;text-align:center;text-shadow:0 1px 5px #000}
 #menu .camera{will-change:transform}
 @media(max-height:650px){#menu .camera{transform:scale(.36)}#menu .camera.zoom{transform:scale(.95)}#menu .shadow{bottom:13%}}
-@media(min-width:650px){#menu .camera.zoom{transform:scale(2.1)}#menu .paper{padding:36px 32px}#menu .item{margin-bottom:36px}#menu .desc{font-size:20px}#menu .feature{padding:40px 32px}}
-@media(max-width:649px){#menu .paper{padding:14px}#menu .heading{margin:10px 0 12px}#menu .rule{margin:6px 0 12px}#menu .item{margin-bottom:6px}#menu .desc{line-height:1.25;margin-top:4px}#menu .feature{padding:20px 16px}#menu .feature .star{margin:8px 0}#menu .feature h2{margin:6px 0 12px}#menu .sandwich{height:144px;margin:12px 0}}
+@media(min-width:650px){#menu .camera.zoom{transform:scale(2.1)}#menu .paper{padding:40px 36px}#menu .item{margin-bottom:32px}#menu .desc{font-size:18px}#menu .feature{padding:40px 32px}}
+@media(max-width:649px){#menu .paper{padding:24px}#menu .heading{margin:10px 0 12px}#menu .rule{margin:6px 0 12px}#menu .item{margin-bottom:6px}#menu .desc{line-height:1.45;margin-top:5px}#menu .feature{padding:24px 20px}#menu .feature .star{margin:8px 0}#menu .feature h2{margin:6px 0 12px}#menu .sandwich{height:144px;margin:12px 0}#menu .location{gap:5px;font-size:12px}#menu .location svg{width:52px;height:72px}}
 @media(prefers-reduced-motion:reduce){#menu .camera,#menu .panel,#menu .gesture{transition-duration:.01ms}}
 </style>
 </head>
@@ -73,38 +78,50 @@ body{background:#302e28}
 <div class="book">
 <section class="panel left" id="left">
 <div class="face front"><div class="paper">
-<div class="kicker">Something to start</div><div class="heading">Piccoli<br>Piaceri</div><div class="rule"></div>
+<div class="kicker">Starters</div><div class="heading">Antipasti</div><div class="rule"></div>
 <div id="starters"></div>
-<div class="note">A LITTLE SOMETHING BEFORE THE MAIN EVENT.</div>
 </div></div>
-<div class="face back cover"><div class="coverinner"><div class="sun">✳</div><div class="covername">YALLA<br>MANGIA</div><div class="covertext">SANDWICHES<br>MADE WITH AMORE</div></div></div>
+<div class="face back cover"><div class="coverinner"><div class="sun">✳</div><div class="covername">YALLA<br>MANGIA</div><div class="covertext">SYRIAN DELICACY<br>WITH AN ITALIAN TWIST</div></div></div>
 </section>
 <section class="panel middle">
 <div class="face front"><div class="feature">
-<div class="kicker">Il nostro preferito</div><div class="star">✳</div><h2>La Vita<br>è Bella.</h2>
-<div class="description">Big flavour. Beautiful ingredients.<br>Made fresh, made with amore.</div>
-<div class="sandwich"><svg viewBox="0 0 220 100" role="img" aria-label="Italian sandwich illustration">
-<ellipse cx="112" cy="83" rx="91" ry="9" fill="#76634a" opacity=".19"/>
-<path d="M22 57 Q30 28 79 25 Q144 13 194 43 L201 60 Q126 72 26 67Z" fill="#c77d37" stroke="#925323" stroke-width="2"/>
-<path d="M28 52 Q70 44 108 53 Q153 40 195 52 L198 61 Q105 74 26 63Z" fill="#e7b76b"/>
-<path d="M32 52 Q72 35 103 49 Q140 35 192 48" fill="none" stroke="#f4d18c" stroke-width="5"/>
-<path d="M37 54 Q59 41 80 55 Q107 41 126 55 Q157 42 185 54" fill="none" stroke="#5b7941" stroke-width="8"/>
-<path d="M38 61 Q81 52 114 63 Q152 52 189 61" fill="none" stroke="#a73b29" stroke-width="7"/>
-<path d="M33 66 Q97 73 195 62 L190 75 Q110 91 39 76Z" fill="#e3ac5f" stroke="#925323" stroke-width="2"/>
-<path d="M52 34 Q98 7 162 33" fill="none" stroke="#f0cc8c" stroke-width="3"/>
+<div class="kicker">Our special</div><div class="star">✳</div><h2>Toshka <span class="spicy" role="img" aria-label="Spicy">🌶️</span></h2>
+<div class="sandwich"><svg viewBox="0 0 260 155" role="img" aria-label="Toasted Syrian flatbread wedges filled with spiced meat and melted cheese">
+<ellipse cx="132" cy="130" rx="119" ry="14" fill="#302b22" opacity=".25"/>
+<path d="M14 120 Q25 105 53 99 L225 31 Q240 27 245 39 L252 105 Q252 117 236 123 L63 139 Q31 141 14 120Z" fill="#29302e" stroke="#1c211f" stroke-width="3"/>
+<path d="M40 104 86 31 167 20 201 71 119 111Z" fill="#b87539" stroke="#754422" stroke-width="3"/>
+<path d="M40 104 119 111 116 125 46 118Z" fill="#573423"/>
+<path d="M46 111 119 118 117 123 48 117Z" fill="#ebc86d"/>
+<path d="M50 101 91 41 M72 103 114 32 M96 106 139 27 M120 104 161 33" stroke="#925527" stroke-width="5" stroke-linecap="round"/>
+<path d="M91 31 178 17 214 55 131 82Z" fill="#d99a52" stroke="#754422" stroke-width="3"/>
+<path d="M131 82 214 55 218 68 135 96Z" fill="#563321"/>
+<path d="M135 87 216 62 218 68 136 94Z" fill="#f0d47a"/>
+<path d="M104 35 188 23 M118 49 201 36 M132 62 211 49" stroke="#96562d" stroke-width="5" stroke-linecap="round"/>
+<path d="M108 112 177 76 235 85 186 121Z" fill="#e1a95e" stroke="#754422" stroke-width="3"/>
+<path d="M108 112 186 121 184 134 114 127Z" fill="#583421"/>
+<path d="M114 119 184 127 183 133 115 125Z" fill="#efd27b"/>
+<path d="M130 105 188 77 M150 108 207 80 M170 112 224 87" stroke="#96562d" stroke-width="5" stroke-linecap="round"/>
+<path d="M28 74 Q17 82 21 91 Q27 94 35 84 L49 68" fill="none" stroke="#ba3428" stroke-width="7" stroke-linecap="round"/>
+<path d="M33 72 39 66" stroke="#638247" stroke-width="3"/>
+<path d="M224 16 Q234 4 241 10 Q240 21 229 25Z M222 18 Q214 9 210 14 Q213 23 222 24Z M226 22 Q218 20 217 27 Q223 31 229 25Z" fill="#557a42"/>
+<circle cx="29" cy="111" r="3" fill="#d6ad6c"/><circle cx="224" cy="110" r="3" fill="#d6ad6c"/><circle cx="192" cy="98" r="3" fill="#d6ad6c"/>
 </svg></div>
-<div class="featureprice">from €11</div><div class="description" style="margin-top:10px">GOOD THINGS ARE MADE TO BE SHARED.</div>
-<div class="note">FRESH BREAD · LOCAL LOVE · BIG FLAVOUR</div>
+<div class="location">
+<svg viewBox="0 0 80 110" role="img" aria-label="Simplified polygon map of Italy with a heart near Viterbo">
+<polygon class="mapfill" points="22,5 49,7 57,14 52,22 57,30 52,39 58,47 54,56 61,62 69,65 66,71 58,73 61,79 56,84 60,90 70,93 74,99 69,103 61,100 54,94 49,87 44,79 38,72 33,64 28,56 22,49 18,41 17,33 20,25 17,18 20,11"/>
+<path class="heart" d="M31 39 C26 34 19 41 24 46 L31 53 L38 46 C43 41 36 34 31 39Z"/>
+</svg>
+<span>Viterbo's one and only</span>
+</div>
 </div></div></section>
 <section class="panel right" id="right">
 <div class="face front"><div class="paper">
-<div class="kicker">Il menu</div><div class="heading">Panini<br>Speciali</div><div class="rule"></div>
+<div class="kicker">Sandwiches</div><div class="heading">Panini</div><div class="rule"></div>
 <div id="sandwiches"></div>
-<div class="rule"></div><div class="kicker">Dolci &amp; bevande</div>
+<div class="rule"></div><div class="kicker">Extras</div>
 <div id="extras"></div>
-<div class="note">ALL SANDWICHES MADE FRESH TO ORDER.</div>
 </div></div>
-<div class="face back cover"><div class="coverinner"><div class="sun">✳</div><div class="covername">CIAO<br>BELLA!</div><div class="covertext">GRAZIE MILLE<br>COME BACK SOON</div></div></div>
+<div class="face back cover"><div class="coverinner"><div class="sun">✳</div><div class="covername">YALLA<br>MANGIA</div></div></div>
 </section>
 <div class="fold one"></div><div class="fold two"></div>
 </div></div></div>
@@ -136,6 +153,7 @@ function renderItems(target,items){
  items.forEach(item=>{
   const article=document.createElement('div'); article.className='item';
   const name=document.createElement('div'); name.className='name'; name.append(document.createTextNode(item.name+' '));
+  if(item.spicy){const spice=document.createElement('span');spice.className='spicy';spice.setAttribute('role','img');spice.setAttribute('aria-label','Spicy');spice.textContent='🌶️';name.append(spice)}
   const price=document.createElement('span'); price.className='price'; price.textContent=item.price; name.append(price);
   const description=document.createElement('div'); description.className='desc'; description.textContent=item.description;
   article.append(name,description); root.append(article);
