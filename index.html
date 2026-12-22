@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f0e5">
+<meta name="description" content="Yalla Mangia — our menu.">
+<title>Yalla Mangia — Menu</title>
+<style>
+:root{--cream:#f6f0e5;--ink:#20352b;--tomato:#c94b35;--olive:#68734b;--muted:#777568}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:28px 20px 64px}
+header{text-align:center;padding:44px 12px 34px;border-bottom:1px solid #d9d0c1}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:var(--tomato);font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(44px,10vw,76px);line-height:.98;margin:16px 0 10px;letter-spacing:-.06em}
+.tagline{color:var(--muted);font-size:15px}.pill{display:inline-block;margin-top:18px;border:1px solid #c9bda9;border-radius:99px;padding:8px 14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+main{padding-top:30px}.section-title{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.section-title h2{font:bold 13px Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;margin:0;color:var(--olive)}
+.section-title:after{content:"";height:1px;background:#d9d0c1;flex:1}
+.item{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px dashed #d5cbbb}
+.item h3{font:bold 20px Georgia,serif;margin:0 0 6px}.item p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.price{font-weight:700;color:var(--tomato);white-space:nowrap;padding-top:3px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:48px}
+@media(min-width:600px){.wrap{padding-left:36px;padding-right:36px}header{padding-top:58px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="eyebrow">Freshly made · Simply delicious</div><h1>Yalla<br>Mangia</h1><div class="tagline">A little something delicious.</div><div class="pill">Our menu</div></header>
+<main><div class="section-title"><h2>Sandwiches</h2></div><div id="menu" aria-live="polite"></div></main>
+<footer>Yalla Mangia · Menu</footer></div>
+<script>
+fetch('./menu.json').then(r=>r.json()).then(data=>{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('menu').innerHTML=data.items.map(item=>'<article class="item"><div><h3>'+esc(item.name)+'</h3><p>'+esc(item.description)+'</p></div><div class="price">'+esc(item.price)+'</div></article>').join('');
+}).catch(()=>{document.getElementById('menu').textContent='Menu is being prepared. Please check back soon.'});
+</script></body></html>
