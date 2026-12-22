@@ -13,40 +13,40 @@ body{background:#302e28}
 #menu{height:100svh;width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#65563f,#302e28 75%);color:#302b22;font-family:Georgia,serif;touch-action:pan-y}
 #menu .stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1200px;overflow:hidden}
 #menu .shadow{position:absolute;width:90%;height:16%;bottom:18%;border-radius:50%;background:#000;filter:blur(35px);opacity:.55}
-#menu .camera{position:relative;width:112%;max-width:680px;aspect-ratio:1.5;transform:scale(.88);transform-style:preserve-3d;transition:transform 2.1s cubic-bezier(.16,.76,.2,1)}
+#menu .camera{position:relative;width:112%;max-width:680px;aspect-ratio:1.5;transform:scale(.44);transform-style:preserve-3d;transition:transform 2.1s cubic-bezier(.16,.76,.2,1)}
 #menu .camera.zoom{transform:scale(2.45)}
-#menu .book{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(3deg)}
+#menu .book{position:absolute;left:-50%;top:-50%;width:200%;height:200%;transform-style:preserve-3d;transform:rotateX(3deg)}
 #menu .panel{position:absolute;top:0;width:33.3333%;height:100%;transform-style:preserve-3d}
 #menu .left{left:0;transform-origin:right center;transform:rotateY(180deg);z-index:3;transition:transform 1.5s cubic-bezier(.2,.76,.15,1)}
 #menu .middle{left:33.3333%;z-index:1}
 #menu .right{left:66.6666%;transform-origin:left center;transform:rotateY(-180deg);z-index:2;transition:transform 1.5s cubic-bezier(.2,.76,.15,1)}
 #menu .left.open,#menu .right.open{transform:rotateY(0)}
-#menu .face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:#eee4d0;border:1px solid #aa9471;box-shadow:inset 0 0 18px #806b4b30}
-#menu .face:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(3deg,transparent 0,rgba(102,80,48,.045) 1px,transparent 2px,transparent 5px),radial-gradient(ellipse at 20% 20%,#fff9,transparent 50%)}
+#menu .face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:#eee4d0;border:2px solid #aa9471;box-shadow:inset 0 0 36px #806b4b30}
+#menu .face:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(3deg,transparent 0,rgba(102,80,48,.045) 2px,transparent 4px,transparent 10px),radial-gradient(ellipse at 20% 20%,#fff9,transparent 50%)}
 #menu .front{transform:rotateY(0)}
 #menu .back{transform:rotateY(180deg)}
-#menu .cover{background:#a63828;color:#f3e7d2;display:grid;place-items:center;text-align:center;padding:9px}
-#menu .coverinner{border:1px solid #e8cda477;padding:18px 8px;position:relative;z-index:1}
-#menu .sun{font-size:30px;margin-bottom:12px}
-#menu .covername{font-size:clamp(23px,7vw,37px);font-weight:bold;line-height:.9;letter-spacing:-1px}
-#menu .covertext{font:7px/2 Arial,sans-serif;letter-spacing:2px;margin-top:15px}
-#menu .paper{height:100%;position:relative;z-index:1;padding:12px 9px;display:flex;flex-direction:column}
-#menu .kicker{font:7px Arial,sans-serif;letter-spacing:1.5px;text-align:center;color:#a63828;text-transform:uppercase}
-#menu .heading{font-size:clamp(14px,4.2vw,24px);text-align:center;line-height:1;margin:10px 0}
-#menu .rule{height:1px;background:#a99b8066;margin:5px 0 10px}
-#menu .item{margin-bottom:13px}
-#menu .name{font:bold clamp(9px,2.4vw,14px) Georgia,serif;line-height:1.2}
+#menu .cover{background:#a63828;color:#f3e7d2;display:grid;place-items:center;text-align:center;padding:18px}
+#menu .coverinner{border:2px solid #e8cda477;padding:36px 16px;position:relative;z-index:1}
+#menu .sun{font-size:60px;margin-bottom:24px}
+#menu .covername{font-size:clamp(46px,14vw,74px);font-weight:bold;line-height:.9;letter-spacing:-2px}
+#menu .covertext{font:14px/2 Arial,sans-serif;letter-spacing:4px;margin-top:30px}
+#menu .paper{height:100%;position:relative;z-index:1;padding:24px 18px;display:flex;flex-direction:column}
+#menu .kicker{font:14px Arial,sans-serif;letter-spacing:3px;text-align:center;color:#a63828;text-transform:uppercase}
+#menu .heading{font-size:clamp(28px,8.4vw,48px);text-align:center;line-height:1;margin:20px 0}
+#menu .rule{height:2px;background:#a99b8066;margin:10px 0 20px}
+#menu .item{margin-bottom:26px}
+#menu .name{font:bold clamp(18px,4.8vw,28px) Georgia,serif;line-height:1.2}
 #menu .price{float:right;color:#a63828;font-style:italic}
-#menu .desc{font:clamp(6px,1.8vw,10px)/1.4 Arial,sans-serif;color:#776e5e;margin-top:3px}
-#menu .note{font:7px Arial,sans-serif;color:#887e6b;text-align:center;margin-top:auto;letter-spacing:.5px}
-#menu .feature{height:100%;position:relative;z-index:1;padding:13px 10px;display:flex;flex-direction:column;align-items:center;text-align:center}
-#menu .star{font-size:24px;color:#a63828;margin:10px 0}
-#menu .feature h2{font-size:clamp(18px,5vw,29px);line-height:.98;margin:6px 0 10px}
-#menu .description{font:8px/1.5 Arial,sans-serif;color:#766b59}
-#menu .sandwich{width:100%;height:100px;margin:12px 0}
+#menu .desc{font:clamp(12px,3.6vw,20px)/1.4 Arial,sans-serif;color:#776e5e;margin-top:6px}
+#menu .note{font:14px Arial,sans-serif;color:#887e6b;text-align:center;margin-top:auto;letter-spacing:1px}
+#menu .feature{height:100%;position:relative;z-index:1;padding:26px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#menu .star{font-size:48px;color:#a63828;margin:20px 0}
+#menu .feature h2{font-size:clamp(36px,10vw,58px);line-height:.98;margin:12px 0 20px}
+#menu .description{font:16px/1.5 Arial,sans-serif;color:#766b59}
+#menu .sandwich{width:100%;height:200px;margin:24px 0}
 #menu .sandwich svg{width:100%;height:100%}
-#menu .featureprice{font-size:20px;font-style:italic;color:#a63828}
-#menu .fold{position:absolute;top:0;bottom:0;width:8px;z-index:5;pointer-events:none}
+#menu .featureprice{font-size:40px;font-style:italic;color:#a63828}
+#menu .fold{position:absolute;top:0;bottom:0;width:16px;z-index:5;pointer-events:none}
 #menu .fold.one{left:33%;background:linear-gradient(90deg,#36271930,#fff9 42%,#5a493033 65%,transparent)}
 #menu .fold.two{left:66%;background:linear-gradient(90deg,transparent,#5a493033 35%,#fff9 65%,#36271930)}
 #menu .grain{position:absolute;inset:0;pointer-events:none;z-index:9;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
@@ -59,9 +59,9 @@ body{background:#302e28}
 #menu .controls button:disabled{opacity:.42;cursor:default}
 #menu .controls .status{color:#f3e7d2;min-width:76px;text-align:center;text-shadow:0 1px 5px #000}
 #menu .camera{will-change:transform}
-@media(max-height:650px){#menu .camera{transform:scale(.72)}#menu .camera.zoom{transform:scale(1.9)}#menu .shadow{bottom:13%}}
-@media(min-width:650px){#menu .camera.zoom{transform:scale(2.1)}#menu .paper{padding:18px 16px}#menu .item{margin-bottom:18px}#menu .desc{font-size:10px}#menu .feature{padding:20px 16px}}
-@media(max-width:649px){#menu .paper{padding:7px}#menu .heading{margin:5px 0 6px}#menu .rule{margin:3px 0 6px}#menu .item{margin-bottom:3px}#menu .desc{line-height:1.25;margin-top:2px}#menu .feature{padding:10px 8px}#menu .feature .star{margin:6px 0}#menu .feature h2{margin:4px 0 8px}#menu .sandwich{height:72px;margin:6px 0}}
+@media(max-height:650px){#menu .camera{transform:scale(.36)}#menu .camera.zoom{transform:scale(.95)}#menu .shadow{bottom:13%}}
+@media(min-width:650px){#menu .camera.zoom{transform:scale(2.1)}#menu .paper{padding:36px 32px}#menu .item{margin-bottom:36px}#menu .desc{font-size:20px}#menu .feature{padding:40px 32px}}
+@media(max-width:649px){#menu .paper{padding:14px}#menu .heading{margin:10px 0 12px}#menu .rule{margin:6px 0 12px}#menu .item{margin-bottom:6px}#menu .desc{line-height:1.25;margin-top:4px}#menu .feature{padding:20px 16px}#menu .feature .star{margin:8px 0}#menu .feature h2{margin:6px 0 12px}#menu .sandwich{height:144px;margin:12px 0}}
 @media(prefers-reduced-motion:reduce){#menu .camera,#menu .panel,#menu .gesture{transition-duration:.01ms}}
 </style>
 </head>
@@ -150,8 +150,8 @@ function updateControls(){
 function focusPanel(){
  const maxScale=window.matchMedia('(min-width: 650px)').matches?2.1:2.45;
  const verticalFit=window.innerWidth<650?.68:.76;
- const scale=Math.min(maxScale,(window.innerHeight*verticalFit)/camera.clientHeight);
- const shift=(camera.clientWidth*scale)/3;
+ const scale=Math.min(maxScale,(window.innerHeight*verticalFit)/camera.clientHeight)/2;
+ const shift=(camera.clientWidth*scale*2)/3;
  camera.style.transform=`translateX(${[shift,0,-shift][selected]}px) scale(${scale})`;
  status.textContent=labels[selected];
  previous.disabled=selected===0; next.disabled=selected===2;
