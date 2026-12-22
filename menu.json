@@ -1,19 +1,18 @@
 {
-  "items": [
-    {
-      "name": "Item 1",
-      "description": "Menu item description coming soon.",
-      "price": "—"
-    },
-    {
-      "name": "Item 2",
-      "description": "Menu item description coming soon.",
-      "price": "—"
-    },
-    {
-      "name": "Item 3",
-      "description": "Menu item description coming soon.",
-      "price": "—"
-    }
+  "starters": [
+    {"name":"Olive & Taralli","description":"Marinated olives, crunchy Apulian bites.","price":"€4"},
+    {"name":"Burrata","description":"Creamy burrata, sweet tomatoes, basil oil.","price":"€9"},
+    {"name":"Arancini","description":"Golden risotto bites, mozzarella heart.","price":"€7"},
+    {"name":"Patate Fritte","description":"Crispy potatoes, rosemary, sea salt.","price":"€5"}
+  ],
+  "sandwiches": [
+    {"name":"The Nonna","description":"Mortadella, stracciatella, pistachio, rocket.","price":"€12"},
+    {"name":"Piccante","description":"Spicy salami, provolone, chilli honey.","price":"€11"},
+    {"name":"Caprese","description":"Mozzarella, tomato, basil, pesto.","price":"€10"},
+    {"name":"Il Pollo","description":"Herb chicken, parmesan cream, greens.","price":"€12"}
+  ],
+  "extras": [
+    {"name":"Tiramisù","description":"Homemade, just like Nonna's.","price":"€6"},
+    {"name":"Limonata","description":"Italian sparkling lemonade.","price":"€4"}
   ]
 }

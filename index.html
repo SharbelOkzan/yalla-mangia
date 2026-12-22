@@ -2,35 +2,210 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f0e5">
-<meta name="description" content="Yalla Mangia — our menu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#302e28">
+<meta name="description" content="Explore the Yalla Mangia sandwich menu as a tactile, unfolding tri-fold card.">
 <title>Yalla Mangia — Menu</title>
 <style>
-:root{--cream:#f6f0e5;--ink:#20352b;--tomato:#c94b35;--olive:#68734b;--muted:#777568}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-.wrap{max-width:760px;margin:auto;padding:28px 20px 64px}
-header{text-align:center;padding:44px 12px 34px;border-bottom:1px solid #d9d0c1}
-.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:var(--tomato);font-weight:700}
-h1{font-family:Georgia,serif;font-size:clamp(44px,10vw,76px);line-height:.98;margin:16px 0 10px;letter-spacing:-.06em}
-.tagline{color:var(--muted);font-size:15px}.pill{display:inline-block;margin-top:18px;border:1px solid #c9bda9;border-radius:99px;padding:8px 14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-main{padding-top:30px}.section-title{display:flex;align-items:center;gap:12px;margin:0 0 16px}
-.section-title h2{font:bold 13px Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;margin:0;color:var(--olive)}
-.section-title:after{content:"";height:1px;background:#d9d0c1;flex:1}
-.item{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px dashed #d5cbbb}
-.item h3{font:bold 20px Georgia,serif;margin:0 0 6px}.item p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-.price{font-weight:700;color:var(--tomato);white-space:nowrap;padding-top:3px}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:48px}
-@media(min-width:600px){.wrap{padding-left:36px;padding-right:36px}header{padding-top:58px}}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#302e28}
+#menu{height:100svh;width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#65563f,#302e28 75%);color:#302b22;font-family:Georgia,serif;touch-action:pan-y}
+#menu .stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1200px;overflow:hidden}
+#menu .shadow{position:absolute;width:90%;height:16%;bottom:18%;border-radius:50%;background:#000;filter:blur(35px);opacity:.55}
+#menu .camera{position:relative;width:112%;max-width:680px;aspect-ratio:1.5;transform:scale(.88);transform-style:preserve-3d;transition:transform 2.1s cubic-bezier(.16,.76,.2,1)}
+#menu .camera.zoom{transform:scale(2.45)}
+#menu .book{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(3deg)}
+#menu .panel{position:absolute;top:0;width:33.3333%;height:100%;transform-style:preserve-3d}
+#menu .left{left:0;transform-origin:right center;transform:rotateY(180deg);z-index:3;transition:transform 1.5s cubic-bezier(.2,.76,.15,1)}
+#menu .middle{left:33.3333%;z-index:1}
+#menu .right{left:66.6666%;transform-origin:left center;transform:rotateY(-180deg);z-index:2;transition:transform 1.5s cubic-bezier(.2,.76,.15,1)}
+#menu .left.open,#menu .right.open{transform:rotateY(0)}
+#menu .face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:#eee4d0;border:1px solid #aa9471;box-shadow:inset 0 0 18px #806b4b30}
+#menu .face:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(3deg,transparent 0,rgba(102,80,48,.045) 1px,transparent 2px,transparent 5px),radial-gradient(ellipse at 20% 20%,#fff9,transparent 50%)}
+#menu .front{transform:rotateY(0)}
+#menu .back{transform:rotateY(180deg)}
+#menu .cover{background:#a63828;color:#f3e7d2;display:grid;place-items:center;text-align:center;padding:9px}
+#menu .coverinner{border:1px solid #e8cda477;padding:18px 8px;position:relative;z-index:1}
+#menu .sun{font-size:30px;margin-bottom:12px}
+#menu .covername{font-size:clamp(23px,7vw,37px);font-weight:bold;line-height:.9;letter-spacing:-1px}
+#menu .covertext{font:7px/2 Arial,sans-serif;letter-spacing:2px;margin-top:15px}
+#menu .paper{height:100%;position:relative;z-index:1;padding:12px 9px;display:flex;flex-direction:column}
+#menu .kicker{font:7px Arial,sans-serif;letter-spacing:1.5px;text-align:center;color:#a63828;text-transform:uppercase}
+#menu .heading{font-size:clamp(14px,4.2vw,24px);text-align:center;line-height:1;margin:10px 0}
+#menu .rule{height:1px;background:#a99b8066;margin:5px 0 10px}
+#menu .item{margin-bottom:13px}
+#menu .name{font:bold clamp(9px,2.4vw,14px) Georgia,serif;line-height:1.2}
+#menu .price{float:right;color:#a63828;font-style:italic}
+#menu .desc{font:clamp(6px,1.8vw,10px)/1.4 Arial,sans-serif;color:#776e5e;margin-top:3px}
+#menu .note{font:7px Arial,sans-serif;color:#887e6b;text-align:center;margin-top:auto;letter-spacing:.5px}
+#menu .feature{height:100%;position:relative;z-index:1;padding:13px 10px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#menu .star{font-size:24px;color:#a63828;margin:10px 0}
+#menu .feature h2{font-size:clamp(18px,5vw,29px);line-height:.98;margin:6px 0 10px}
+#menu .description{font:8px/1.5 Arial,sans-serif;color:#766b59}
+#menu .sandwich{width:100%;height:100px;margin:12px 0}
+#menu .sandwich svg{width:100%;height:100%}
+#menu .featureprice{font-size:20px;font-style:italic;color:#a63828}
+#menu .fold{position:absolute;top:0;bottom:0;width:8px;z-index:5;pointer-events:none}
+#menu .fold.one{left:33%;background:linear-gradient(90deg,#36271930,#fff9 42%,#5a493033 65%,transparent)}
+#menu .fold.two{left:66%;background:linear-gradient(90deg,transparent,#5a493033 35%,#fff9 65%,#36271930)}
+#menu .grain{position:absolute;inset:0;pointer-events:none;z-index:9;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+#menu .gesture{position:absolute;bottom:20px;left:0;right:0;text-align:center;font:9px Arial,sans-serif;letter-spacing:2px;color:#e5d6bd;opacity:0;transition:opacity .8s;pointer-events:none}
+#menu .gesture.visible{opacity:.55}
+#menu .taparea{position:absolute;inset:0;z-index:10;cursor:grab;background:transparent;touch-action:pan-y}
+#menu .controls{position:absolute;z-index:11;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;font:11px Arial,sans-serif}
+#menu .controls button{border:1px solid #e5d6bd99;border-radius:999px;background:#302e28c9;color:#f3e7d2;padding:10px 14px;min-height:40px;font:inherit;letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(8px)}
+#menu .controls button:focus-visible{outline:2px solid #f3e7d2;outline-offset:3px}
+#menu .controls button:disabled{opacity:.42;cursor:default}
+#menu .controls .status{color:#f3e7d2;min-width:76px;text-align:center;text-shadow:0 1px 5px #000}
+#menu .camera{will-change:transform}
+@media(max-height:650px){#menu .camera{transform:scale(.72)}#menu .camera.zoom{transform:scale(1.9)}#menu .shadow{bottom:13%}}
+@media(min-width:650px){#menu .camera.zoom{transform:scale(2.1)}#menu .paper{padding:18px 16px}#menu .item{margin-bottom:18px}#menu .desc{font-size:10px}#menu .feature{padding:20px 16px}}
+@media(max-width:649px){#menu .paper{padding:7px}#menu .heading{margin:5px 0 6px}#menu .rule{margin:3px 0 6px}#menu .item{margin-bottom:3px}#menu .desc{line-height:1.25;margin-top:2px}#menu .feature{padding:10px 8px}#menu .feature .star{margin:6px 0}#menu .feature h2{margin:4px 0 8px}#menu .sandwich{height:72px;margin:6px 0}}
+@media(prefers-reduced-motion:reduce){#menu .camera,#menu .panel,#menu .gesture{transition-duration:.01ms}}
 </style>
 </head>
-<body><div class="wrap">
-<header><div class="eyebrow">Freshly made · Simply delicious</div><h1>Yalla<br>Mangia</h1><div class="tagline">A little something delicious.</div><div class="pill">Our menu</div></header>
-<main><div class="section-title"><h2>Sandwiches</h2></div><div id="menu" aria-live="polite"></div></main>
-<footer>Yalla Mangia · Menu</footer></div>
+<body>
+<main id="menu" aria-label="Yalla Mangia folding menu">
+<div class="stage">
+<div class="shadow"></div>
+<div class="camera" id="camera">
+<div class="book">
+<section class="panel left" id="left">
+<div class="face front"><div class="paper">
+<div class="kicker">Something to start</div><div class="heading">Piccoli<br>Piaceri</div><div class="rule"></div>
+<div id="starters"></div>
+<div class="note">A LITTLE SOMETHING BEFORE THE MAIN EVENT.</div>
+</div></div>
+<div class="face back cover"><div class="coverinner"><div class="sun">✳</div><div class="covername">YALLA<br>MANGIA</div><div class="covertext">SANDWICHES<br>MADE WITH AMORE</div></div></div>
+</section>
+<section class="panel middle">
+<div class="face front"><div class="feature">
+<div class="kicker">Il nostro preferito</div><div class="star">✳</div><h2>La Vita<br>è Bella.</h2>
+<div class="description">Big flavour. Beautiful ingredients.<br>Made fresh, made with amore.</div>
+<div class="sandwich"><svg viewBox="0 0 220 100" role="img" aria-label="Italian sandwich illustration">
+<ellipse cx="112" cy="83" rx="91" ry="9" fill="#76634a" opacity=".19"/>
+<path d="M22 57 Q30 28 79 25 Q144 13 194 43 L201 60 Q126 72 26 67Z" fill="#c77d37" stroke="#925323" stroke-width="2"/>
+<path d="M28 52 Q70 44 108 53 Q153 40 195 52 L198 61 Q105 74 26 63Z" fill="#e7b76b"/>
+<path d="M32 52 Q72 35 103 49 Q140 35 192 48" fill="none" stroke="#f4d18c" stroke-width="5"/>
+<path d="M37 54 Q59 41 80 55 Q107 41 126 55 Q157 42 185 54" fill="none" stroke="#5b7941" stroke-width="8"/>
+<path d="M38 61 Q81 52 114 63 Q152 52 189 61" fill="none" stroke="#a73b29" stroke-width="7"/>
+<path d="M33 66 Q97 73 195 62 L190 75 Q110 91 39 76Z" fill="#e3ac5f" stroke="#925323" stroke-width="2"/>
+<path d="M52 34 Q98 7 162 33" fill="none" stroke="#f0cc8c" stroke-width="3"/>
+</svg></div>
+<div class="featureprice">from €11</div><div class="description" style="margin-top:10px">GOOD THINGS ARE MADE TO BE SHARED.</div>
+<div class="note">FRESH BREAD · LOCAL LOVE · BIG FLAVOUR</div>
+</div></div></section>
+<section class="panel right" id="right">
+<div class="face front"><div class="paper">
+<div class="kicker">Il menu</div><div class="heading">Panini<br>Speciali</div><div class="rule"></div>
+<div id="sandwiches"></div>
+<div class="rule"></div><div class="kicker">Dolci &amp; bevande</div>
+<div id="extras"></div>
+<div class="note">ALL SANDWICHES MADE FRESH TO ORDER.</div>
+</div></div>
+<div class="face back cover"><div class="coverinner"><div class="sun">✳</div><div class="covername">CIAO<br>BELLA!</div><div class="covertext">GRAZIE MILLE<br>COME BACK SOON</div></div></div>
+</section>
+<div class="fold one"></div><div class="fold two"></div>
+</div></div></div>
+<div class="gesture" id="gesture">SWIPE TO EXPLORE</div>
+<div class="taparea" id="taparea" aria-label="Tap to open the menu or swipe to navigate between panels"></div>
+<nav class="controls" aria-label="Menu navigation">
+<button id="previous" type="button" aria-label="Show previous panel">←</button>
+<span class="status" id="status" aria-live="polite">Cover</span>
+<button id="next" type="button" aria-label="Show next panel">→</button>
+</nav>
+<div class="grain"></div>
+</main>
 <script>
-fetch('./menu.json').then(r=>r.json()).then(data=>{
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('menu').innerHTML=data.items.map(item=>'<article class="item"><div><h3>'+esc(item.name)+'</h3><p>'+esc(item.description)+'</p></div><div class="price">'+esc(item.price)+'</div></article>').join('');
-}).catch(()=>{document.getElementById('menu').textContent='Menu is being prepared. Please check back soon.'});
-</script></body></html>
+(() => {
+const camera=document.getElementById('camera');
+const left=document.getElementById('left');
+const right=document.getElementById('right');
+const tap=document.getElementById('taparea');
+const gesture=document.getElementById('gesture');
+const previous=document.getElementById('previous');
+const next=document.getElementById('next');
+const status=document.getElementById('status');
+const labels=['Starter','Featured','Sandwiches'];
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let state='closed', start=null, selected=1;
+function renderItems(target,items){
+ const root=document.getElementById(target);
+ root.replaceChildren();
+ items.forEach(item=>{
+  const article=document.createElement('div'); article.className='item';
+  const name=document.createElement('div'); name.className='name'; name.append(document.createTextNode(item.name+' '));
+  const price=document.createElement('span'); price.className='price'; price.textContent=item.price; name.append(price);
+  const description=document.createElement('div'); description.className='desc'; description.textContent=item.description;
+  article.append(name,description); root.append(article);
+ });
+}
+function updateControls(){
+ status.textContent=state==='closed'?'Cover':labels[selected];
+ previous.disabled=state!=='open'||selected===0;
+ next.disabled=state==='opening'||(state==='open'&&selected===2);
+ next.setAttribute('aria-label',state==='closed'?'Open menu':'Show next panel');
+}
+function focusPanel(){
+ const maxScale=window.matchMedia('(min-width: 650px)').matches?2.1:2.45;
+ const verticalFit=window.innerWidth<650?.68:.76;
+ const scale=Math.min(maxScale,(window.innerHeight*verticalFit)/camera.clientHeight);
+ const shift=(camera.clientWidth*scale)/3;
+ camera.style.transform=`translateX(${[shift,0,-shift][selected]}px) scale(${scale})`;
+ status.textContent=labels[selected];
+ previous.disabled=selected===0; next.disabled=selected===2;
+ next.setAttribute('aria-label','Show next panel');
+}
+function navigate(direction){
+ if(state==='closed'){openMenu();return}
+ if(state!=='open')return;
+ selected=Math.max(0,Math.min(2,selected+direction));
+ focusPanel();
+}
+function openMenu(){
+ if(state!=='closed')return;
+ state='opening';
+ updateControls();
+ left.classList.add('open');
+ if(reducedMotion){
+  right.classList.add('open'); state='open'; focusPanel(); gesture.classList.add('visible'); updateControls(); return;
+ }
+ setTimeout(()=>{
+  right.classList.add('open');
+  setTimeout(()=>{
+   state='open';
+   focusPanel();
+   camera.classList.add('zoom');
+   gesture.classList.add('visible');
+   updateControls();
+  },1550);
+ },1050);
+}
+tap.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;start={x:e.clientX,y:e.clientY}});
+tap.addEventListener('pointerup',e=>{
+ if(!start)return;
+ const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;
+ if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>30)navigate(dx<0?1:-1);
+ else if(state==='closed')openMenu();
+});
+tap.addEventListener('click',e=>{if(state==='closed'&&e.detail===0)openMenu()});
+previous.addEventListener('click',()=>navigate(-1));
+next.addEventListener('click',()=>navigate(1));
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'){e.preventDefault();navigate(-1)}
+ if(e.key==='ArrowRight'){e.preventDefault();navigate(1)}
+ if(e.key==='Enter'||e.key===' '){if(state==='closed'){e.preventDefault();openMenu()}}
+});
+window.addEventListener('resize',()=>{if(state==='open')focusPanel()});
+fetch('./menu.json').then(response=>{if(!response.ok)throw new Error('Menu data unavailable');return response.json()}).then(data=>{
+ ['starters','sandwiches','extras'].forEach(key=>renderItems(key,Array.isArray(data[key])?data[key]:[]));
+}).catch(()=>{
+ document.querySelectorAll('#starters,#sandwiches,#extras').forEach(root=>{const message=document.createElement('p');message.className='desc';message.textContent='Menu details are temporarily unavailable.';root.replaceChildren(message)});
+});
+updateControls();
+if(!reducedMotion)window.setTimeout(openMenu,700);
+})();
+</script>
+</body>
+</html>
