@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "name": "Item 1",
+      "description": "Menu item description coming soon.",
+      "price": "—"
+    },
+    {
+      "name": "Item 2",
+      "description": "Menu item description coming soon.",
+      "price": "—"
+    },
+    {
+      "name": "Item 3",
+      "description": "Menu item description coming soon.",
+      "price": "—"
+    }
+  ]
+}
